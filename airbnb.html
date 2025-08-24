@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🏠 Airbnb</title>
+<style>
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Arial', sans-serif;
+}
+
+body {
+  background: #fff;
+  color: #222;
+}
+
+/* Navbar */
+.airbnb-navbar {
+  background: #fff;
+  animation: fadeDown 0.8s ease-in-out;
+  border-bottom: 1px solid #eee;
+  padding: 15px 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Container */
+.nav-container {
+  max-width: 1200px;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Tabs */
+.nav-tabs {
+  display: flex;
+  gap: 30px;
+}
+
+.nav-tabs a {
+  text-decoration: none;
+  color: #222;
+  font-weight: 500;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+}
+
+.nav-tabs img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
+.nav-tabs .new-badge {
+  background: #000;
+  color: #fff;
+  font-size: 10px;
+  padding: 2px 5px;
+  border-radius: 10px;
+  position: absolute;
+  top: -8px;
+  right: -20px;
+}
+
+/* Right side */
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.nav-actions a {
+  text-decoration: none;
+  color: #222;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.circle-btn {
+  background: #f7f7f7;
+  border: none;
+  padding: 8px 10px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background 0.3s ease;
+}
+
+.circle-btn:hover {
+  background: #eaeaea;
+}
+
+/* Search Bar */
+.search-bar {
+  margin: 15px auto 0 auto;
+  max-width: 900px;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-radius: 40px;
+  padding: 10px 20px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  gap: 15px;
+}
+
+.search-option {
+  display: flex;
+  flex-direction: column;
+}
+
+.search-option .title {
+  font-weight: 600;
+  font-size: 13px;
+  color: #222;
+}
+
+.search-option .subtitle {
+  font-size: 12px;
+  color: #717171;
+}
+
+.divider {
+  width: 1px;
+  height: 25px;
+  background: #ddd;
+}
+
+.search-btn {
+  background: #ff385c;
+  border: none;
+  color: #fff;
+  font-size: 14px;
+  padding: 12px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.search-btn:hover {
+  background: #e31c5f;
+}
+.home-card img {
+  width: 20%;
+  height: 200px;
+  object-fit: cover;
+}
+/* Popular Homes Section */
+.popular-homes {
+  padding: 10px 5%;
+  background-color: #fff;
+}
+
+.popular-homes h2 {
+  font-size: x-large;
+  font-weight: bold;
+  margin-bottom: 5px;
+  text-align: left;
+}
+
+.homes-grid {
+    padding: 20;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.home-card {
+  background: #fafafa;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease;
+}
+
+.home-card:hover {
+  transform: translateY(-5px);
+}
+
+.home-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.home-card h3 {
+  font-size: 1.2rem;
+  margin: 10px;
+}
+
+.home-card p {
+  font-size: 1rem;
+  color: #444;
+  margin: 0 10px 5px;
+}
+
+.home-card span {
+  display: block;
+  margin: 0 10px 15px;
+  color: #ff385c;
+  font-weight: bold;
+}
+.footer{
+    display: flex;
+    justify-content: space-between;
+  background: #f3f1f1;
+  border-top: 1px solid #ddd;
+  padding: 40px 10%;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  color: #222;
+}
+ul li {
+  margin-bottom: 20px; 
+  /* padding-bottom: 10px; */
+}
+.home-card {
+  background: #fafafa;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.home-card:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+
+@keyframes fadeDown {
+  0% {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.inspiration {
+  padding: 40px 5%;
+  background: #fafafa;
+}
+.inspiration h2 {
+  font-size: x-large;
+  margin-bottom: 20px;
+}
+.inspiration-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+.inspiration-card {
+  background: #fff;
+  border-radius: 15px;
+  overflow: hidden;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  transition: transform 0.3s;
+}
+.inspiration-card:hover {
+  transform: translateY(-5px);
+}
+.inspiration-card img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+}
+.inspiration-card h3 {
+  margin: 10px 0 5px;
+}
+.inspiration-card p {
+  margin-bottom: 15px;
+  color: #666;
+}
+.scroll-wrapper {
+  position: relative;
+  margin: 20px 0;
+}
+
+.scroll-container {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding: 10px;
+   scrollbar-width: none; 
+}
+
+.home-card {
+  flex: 0 0 auto;
+  width: 250px;
+  background: #fafafa;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  scroll-snap-align: start;
+  transition: transform 0.3s ease;
+}
+
+.home-card:hover {
+  transform: translateY(-5px);
+}
+
+
+/* Arrows */
+.scroll-btn {
+  position: absolute;
+  top: 40%;
+  transform: translateY(-50%);
+  background: #fff;
+  border-radius: 50%;
+  padding: 10px 15px;
+  font-size: 22px;
+  color: #444;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  cursor: pointer;
+  /* user-select: none; */
+}
+
+.scroll-btn.left {
+  left: -10px;
+}
+
+.scroll-btn.right {
+  right: -10px;
+}
+
+.scroll-btn:hover {
+  background: #f0f0f0;
+}
+
+</style>
+</head>
+<body>
+<!-- Airbnb Navbar -->
+<header class="airbnb-navbar">
+  <div class="nav-container">
+    
+    <!-- Left Logo -->
+     <div class="logo"> <img src="https://upload.wikimedia.org/wikipedia/commons/6/69/Airbnb_Logo_Bélo.svg" alt="airbnb" height="30"> </div>
+<nav class="nav-tabs">
+  <a href="#" class="active">
+    <img src="https://i.pinimg.com/736x/9e/06/06/9e0606972d50c54c81d37c22bfc8ef94.jpg"> Homes
+  </a>
+  <a href="#">
+    <img src="https://i.pinimg.com/736x/48/dd/3c/48dd3cca16843ae1379afd993edf4262.jpg"> Experiences
+    <span class="new-badge">NEW</span>
+  </a>
+  <a href="#">
+    <img src="https://i.pinimg.com/1200x/f8/9e/b7/f89eb7edb5da6a4ccb0ed92bfe245b7f.jpg"> Services
+    <span class="new-badge">NEW</span>
+  </a>
+</nav>
+
+
+    <!-- Right Side -->
+    <div class="nav-actions">
+      <a href="#">Become a host</a>
+      <button class="circle-btn"><i class="fa fa-globe"></i></button>
+      <button class="circle-btn"><i class="fa fa-bars"></i></button>
+    </div>
+  </div>
+
+  <!-- Search Bar -->
+  <div class="search-bar">
+    <div class="search-option">
+      <span class="title">Where</span>
+      <span class="subtitle">Search destinations</span>
+    </div>
+    <div class="divider"></div>
+    <div class="search-option">
+      <span class="title">Check in</span>
+      <span class="subtitle">Add dates</span>
+    </div>
+    <div class="divider"></div>
+    <div class="search-option">
+      <span class="title">Check out</span>
+      <span class="subtitle">Add dates</span>
+    </div>
+    <div class="divider"></div>
+    <div class="search-option">
+      <span class="title">Who</span>
+      <span class="subtitle">Add guests</span>
+    </div>
+    <button class="search-btn"><i class="fa fa-search"></i></button>
+  </div>
+</header>
+
+
+<section class="popular-homes">
+  <h2>Popular Homes in Bangalore ></h2>
+  <br>
+    <div class="scroll-wrapper">
+    <!-- Left arrow -->
+    <a class="scroll-btn left">‹</a>
+
+    <!-- Scrollable row -->
+    <div class="scroll-container">
+    <div class="home-card">
+      <img src="https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTI3MDMxNDc2ODE5ODMwOTkxMA%3D%3D/original/87a7faee-502a-4d34-b93c-0025f5e30365.png?im_w=480" alt="Home 1">
+      <h3>Cozy 2BHK Apartment</h3>
+      <p>₹2,500 / night</p>
+      <span>⭐ 4.8</span>
+    </div>
+
+    <div class="home-card">
+      <img src="https://a0.muscache.com/im/pictures/hosting/Hosting-1118422882348724135/original/a40a9fc3-9bee-46fc-bc33-61dd649cd6a8.jpeg?im_w=480" alt="Home 2">
+      <h3>Luxury Villa with Pool</h3>
+      <p>₹8,000 / night</p>
+      <span>⭐ 4.9</span>
+    </div>
+
+    <div class="home-card">
+      <img src="https://a0.muscache.com/im/pictures/hosting/Hosting-1413858431883771385/original/71d47425-a318-49ae-b145-a6e891e76aba.jpeg?im_w=480" alt="Home 3">
+      <h3>Modern Studio</h3>
+      <p>₹1,800 / night</p>
+      <span>⭐ 4.6</span>
+    </div>
+
+    <div class="home-card">
+      <img src="https://a0.muscache.com/im/pictures/hosting/Hosting-1096365467309628265/original/80d325d8-db08-4c27-a804-5137c1bc40b0.jpeg?im_w=480" alt="Home 4">
+      <h3>Spacious Family Home</h3>
+      <p>₹3,200 / night</p>
+      <span>⭐ 4.7</span>
+    </div>
+    <div class="home-card">
+      <img src="https://a0.muscache.com/im/pictures/hosting/Hosting-1462348832021022753/original/24f38d9a-7df0-4481-af3b-ca1e7ef016f7.jpeg?im_w=480" alt="Home 4">
+      <h3>family house</h3>
+      <p>₹3,200 / night</p>
+      <span>⭐ 4.7</span>
+    </div>
+    <div class="home-card">
+      <img src="https://a0.muscache.com/im/pictures/hosting/Hosting-1062138324750652737/original/ca1c24e5-509d-499c-8372-6e2f4a44cbac.jpeg?im_w=480" alt="Home 4">
+      <h3>Flat in Koramangala</h3>
+      <p>₹3,200 / night</p>
+      <span>⭐ 4.7</span>
+    </div>
+    <div class="home-card">
+      <img src="https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTQ2MjM0ODgzMjAyMTAyMjc1Mw==/original/0d427bcb-7f12-495a-806d-f0c2f622bd7b.png?im_w=480" alt="Home 4">
+      <h3>Flat in Koramangala</h3>
+      <p>₹3,200 / night</p>
+      <span>⭐ 4.7</span>
+    </div>
+  </div>
+    <a class="scroll-btn right">›</a>
+  </div> <!-- close scroll-wrapper -->
+  <br>
+  <br>
+  <h2>places to stay in North Goa ></h2>
+  <br>
+      <div class="scroll-wrapper">
+    <!-- Left arrow -->
+    <a class="scroll-btn left">‹</a>
+
+    <!-- Scrollable row -->
+    <div class="scroll-container">
+    <div class="home-card">
+      <img src="https://a0.muscache.com/im/pictures/miso/Hosting-982419479262664024/original/4b682a68-f0a2-4a2a-a411-4a1f95681676.jpeg?im_w=480" alt="Home 1">
+      <h3>Guest house in majorda</h3>
+      <p>₹2,500 / night</p>
+      <span>⭐ 4.8</span>
+    </div>
+
+    <div class="home-card">
+      <img src="https://a0.muscache.com/im/pictures/hosting/Hosting-1404733101754136415/original/e2bcc86c-aff9-4660-a3d4-50348a283f19.jpeg?im_w=480" alt="Home 2">
+      <h3>Luxury Villa in varca</h3>
+      <p>₹8,000 / night</p>
+      <span>⭐ 4.9</span>
+    </div>
+
+    <div class="home-card">
+      <img src="https://a0.muscache.com/im/pictures/hosting/Hosting-1463690699269766274/original/5f75e8d4-71fb-49ed-996a-faf7e49818c8.jpeg?im_w=480" alt="Home 3">
+      <h3>Modern flat in canacona</h3>
+      <p>₹1,800 / night</p>
+      <span>⭐ 4.6</span>
+    </div>
+
+    <div class="home-card">
+      <img src="https://a0.muscache.com/im/pictures/miso/Hosting-1353031819122293739/original/1b4a4a57-d818-442f-a5a7-b59f8d4a3cbb.jpeg?im_w=480" alt="Home 4">
+      <h3>Home in colva</h3>
+      <p>₹3,200 / night</p>
+      <span>⭐ 4.7</span>
+    </div>
+    <div class="home-card">
+      <img src="https://a0.muscache.com/im/pictures/miso/Hosting-1320342802595296880/original/9aa1a5c0-9688-40a3-ba55-a69c5dd2828c.jpeg?im_w=480" alt="Home 4">
+      <h3>Flat in benaulim</h3>
+      <p>₹3,200 / night</p>
+      <span>⭐ 4.7</span>
+    </div>
+    <div class="home-card">
+      <img src="https://a0.muscache.com/im/pictures/miso/Hosting-1104114230621090130/original/f7920495-8d00-447a-a0ac-e102f639babe.jpeg?im_w=1200" alt="Home 4">
+      <h3>Private room guest house</h3>
+      <p>₹3,200 / night</p>
+      <span>⭐ 4.7</span>
+    </div>
+    <div class="home-card">
+      <img src="https://a0.muscache.com/im/pictures/miso/Hosting-1104114230621090130/original/5e174832-7904-4c04-919b-0a5d3a6c6fb5.jpeg?im_w=720" alt="Home 4">
+      <h3>Flat</h3>
+      <p>₹2,200 / night</p>
+      <span>⭐ 4.4</span>
+    </div>
+    <div class="home-card">
+      <img src="https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTEwNDExNDIzMDYyMTA5MDEzMA%3D%3D/original/33f35836-b952-4e35-8778-9d251568c92d.jpeg?im_w=720" alt="Home 4">
+      <h3>Flat in benaulim</h3>
+      <p>₹3,200 / night</p>
+      <span>⭐ 4.7</span>
+    </div>
+  </div>
+     <a class="scroll-btn right">›</a>
+  </div> <!-- close scroll-wrapper -->
+  <br>
+  <br>
+  <h2>Stay in idukki ></h2>
+  <br>
+        <div class="scroll-wrapper">
+    <!-- Left arrow -->
+    <a class="scroll-btn left">‹</a>
+
+    <!-- Scrollable row -->
+    <div class="scroll-container">
+    <div class="home-card">
+      <img src="https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTEwMzMzMTY0NDE2MzM0NTI5NA%3D%3D/original/d2baedf6-8db9-431a-85af-7b691ca9b68b.jpeg?im_w=480" alt="Home 1">
+      <h3>Villa in Vagamon</h3>
+      <p>₹2,500 / night</p>
+      <span>⭐ 4.8</span>
+    </div>
+
+    <div class="home-card">
+      <img src="https://a0.muscache.com/im/pictures/8a044245-0c01-4c85-9294-f9d96af578e5.jpg?im_w=480" alt="Home 2">
+      <h3>Home in idukki</h3>
+      <p>₹8,000 / night</p>
+      <span>⭐ 4.9</span>
+    </div>
+
+    <div class="home-card">
+      <img src="https://a0.muscache.com/im/pictures/miso/Hosting-52402334/original/35900651-15ac-4fb0-af8a-5cd9af2e3031.jpeg?im_w=720" alt="Home 3">
+      <h3>Farm stay in idukki</h3>
+      <p>₹1,800 / night</p>
+      <span>⭐ 4.6</span>
+    </div>
+
+    <div class="home-card">
+      <img src="https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTAwMjU3Njk3OTI5NTQ1NzEyNQ%3D%3D/original/d4d0e7f0-a2c1-4c10-9838-f049f5f58143.jpeg?im_w=480" alt="Home 4">
+      <h3>Home stay in idukki</h3>
+      <p>₹3,200 / night</p>
+      <span>⭐ 4.7</span>
+    </div>
+    <div class="home-card">
+      <img src="https://a0.muscache.com/im/pictures/00c7315c-a613-447b-9b04-d1b4ec2c8910.jpg?im_w=480" alt="Home 4">
+      <h3>Villa in idukki</h3>
+      <p>₹3,200 / night</p>
+      <span>⭐ 4.7</span>
+    </div>
+    <div class="home-card">
+      <img src="https://a0.muscache.com/im/pictures/ba579019-cfd4-4aec-be6d-e40528ea1c93.jpg?im_w=720" alt="Home 4">
+      <h3>Cottage</h3>
+      <p>₹3,200 / night</p>
+      <span>⭐ 4.7</span>
+    </div>
+    <div class="home-card">
+      <img src="https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTEwMzMzMTY0NDE2MzM0NTI5NA%3D%3D/original/dbe85a6e-cb3a-46c0-b99d-5edac37423e9.jpeg?im_w=1200" alt="Home 4">
+      <h3>Guest house in idukki</h3>
+      <p>₹3,200 / night</p>
+      <span>⭐ 4.7</span>
+    </div>
+    <div class="home-card">
+      <img src="https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTEwMzMzMTY0NDE2MzM0NTI5NA%3D%3D/original/e542beb7-9b24-42e7-b9b0-61b7bc8e1671.jpeg?im_w=480" alt="Home 4">
+      <h3>Home stay</h3>
+      <p>₹3,000 / night</p>
+      <span>⭐ 4.9</span>
+    </div>
+  </div>
+       <a class="scroll-btn right">›</a>
+  </div> <!-- close scroll-wrapper -->
+</section>
+<section class="inspiration">
+  <h2>Inspiration for your next trip ></h2>
+  <div class="inspiration-grid">
+    <div class="inspiration-card">
+      <img src="https://i.pinimg.com/1200x/78/39/4a/78394a040d4b864108864284cc9936fa.jpg">
+      <h3>Hill Stations</h3>
+      <p>Relax in nature</p>
+    </div>
+    <div class="inspiration-card">
+      <img src="https://i.pinimg.com/736x/0f/56/77/0f567702952524d6f97e6c496cb6674f.jpg">
+      <h3>Beach Houses</h3>
+      <p>Stay near the ocean</p>
+    </div>
+    <div class="inspiration-card">
+      <img src="https://i.pinimg.com/1200x/70/35/5e/70355e637d98bafdd5698fa49a8c5441.jpg">
+      <h3>Unique Stays</h3>
+      <p>Treehouses & cabins</p>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+    <div class="footer-col">
+        <br>
+        <h2>Support</h2>
+        <ul style="list-style-type: none;">
+        <li>Help Centre</li>
+        <li>AirCover</li>
+        <li>Anti-discrimination</li>
+        <li>Disability support</li>
+        <li>Cancellation option</li>
+        <li>Report neighbourhood concern</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+        <h2>Hosting</h2>
+        <br>
+        <ul style="list-style-type: none;">
+        <li>Airbnb your home</li>
+        <li>Airbnb your experience</li>
+        <li>Airbnb your service</li>
+        <li>AirCover for Hosts</li>
+        <li>Hosting resources</li>
+        <li>Community forum</li>
+        <li>Hosting responsibly</li>
+        <li>Join a free Hosting class</li>
+        <li>Find a co‑host</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+        <h2>Airbnb</h2>
+        <br>
+        <ul style="list-style-type: none;">
+        <li>2025 Summer Release</li>
+        <li>Newsroom</li>
+        <li>Careers</li>
+        <li>Investors</li>
+        <li>Airbnb.org emergency stays</li>
+      </ul>
+    </div>
+
+</footer>
+
+
+<!-- FontAwesome for icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</body>
+</html>
